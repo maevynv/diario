@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7fa"><title>Meu Diário Rosa ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-bow">୨୧</div><div class="mini-brand">MEU CANTINHO COR-DE-ROSA</div>
+    <h1>Meu Diário Rosa</h1><p class="login-sub">seu cantinho, seus planos, suas conquistas (｡•ᴗ•｡)</p>
+    <div id="loginForm">
+      <div id="campoNomeCadastro" class="escondido"><label>Como você quer ser chamada?<input id="loginName" maxlength="30" placeholder="Seu nome ou apelido" autocomplete="nickname"></label></div>
+      <label>Seu e-mail<input id="loginEmail" type="email" placeholder="voce@email.com" autocomplete="email" required></label>
+      <label>Sua senha<input id="loginPassword" type="password" placeholder="Pelo menos 6 caracteres" autocomplete="current-password" minlength="6" required></label>
+      <button class="botao principal largo" id="enterBtn">Entrar no meu diário (˶ᵔ ᵕ ᵔ˶)</button>
+      <button class="link-btn auth-alternar" id="toggleAuth" type="button">Ainda não tenho uma conta — quero me cadastrar</button>
+      <button class="link-btn auth-esqueci" id="forgotPassword" type="button">Esqueci minha senha</button>
+      <p class="nota-login" id="authNotice">Sua conta e seus dados serão protegidos pelo Supabase. Configure o arquivo config.js antes de usar.</p>
+    </div>
+  </div>
+</div>
+<div class="aplicativo escondido" id="app">
+ <aside class="barra-lateral">
+  <div class="marca"><span>୨୧</span><div>meu diário rosa<small>meu cantinho feliz</small></div></div>
+  <div class="perfil-mini"><div class="avatar" id="avatar">♡</div><div><b id="sideName">Princesa</b><small>seu espaço pessoal</small></div><button id="switchUser" title="Sair da conta">⇄</button></div>
+  <nav id="navegacao">
+   <button class="item-nav ativo" data-pagina="painel">୨୧ Painel</button>
+   <button class="item-nav" data-pagina="rotina">✿ Minha rotina</button>
+   <button class="item-nav" data-pagina="semana">୨୧ Planejar semana</button>
+   <button class="item-nav" data-pagina="calendario">♡ Calendário</button>
+   <button class="item-nav" data-pagina="habitos">✧ Meus hábitos</button>
+   <button class="item-nav" data-pagina="metas">☆ Minhas metas</button>
+   <button class="item-nav" data-pagina="recompensas">♡ Recompensas</button>
+   <button class="item-nav" data-pagina="diario">♡ Meu diário</button>
+   <button class="item-nav" data-pagina="progresso">✧ Meu progresso</button>
+   <button class="item-nav" data-pagina="tempo">♡ Tempo longe do celular</button>
+  </nav>
+  <div class="rodape-lateral">feito com amor e muitos lacinhos ♡</div>
+ </aside>
+ <main class="principal">
+  <header class="cabecalho"><div><div class="sobretitulo">SEU PEQUENO UNIVERSO</div><h1 id="tituloPagina">Bom dia, princesa! ♡</h1></div><div class="acoes-topo"><span id="dataHoje" class="data-hoje"></span><button class="botao-icone" id="editarPerfil" title="Editar perfil">♡</button></div></header>
+  <section id="conteudo"></section>
+  <footer class="rodape-app"><span id="estadoSalvamento">♡ preparando salvamento seguro</span><button class="link-btn" id="exportarTopo">Fazer cópia de segurança</button></footer>
+ </main>
+</div>
+<dialog id="janelaTarefa" class="janela">
+ <form id="formTarefa">
+  <div class="topo-janela"><div><div class="sobretitulo">UM PASSINHO DE CADA VEZ</div><h2 id="tituloJanela">Nova tarefa ♡</h2></div><button type="button" class="botao-icone fechar" data-fechar="janelaTarefa" aria-label="Fechar">×</button></div>
+  <label>Nome da tarefa<input name="titulo" maxlength="100" placeholder="Ex.: estudar por 30 minutos"></label>
+  <div class="duas-colunas"><label>Data<input name="data" type="date"></label><label>Horário<input name="hora" type="time"></label></div>
+  <div class="duas-colunas"><label>Categoria<select name="categoria"><option>Pessoal</option><option>Estudos</option><option>Trabalho</option><option>Casa</option><option>Autocuidado</option><option>Exercício</option><option>Outro</option></select></label><label>Prioridade<select name="prioridade"><option>Normal</option><option>Alta</option><option>Baixa</option></select></label></div>
+  <label>Detalhes (opcional)<textarea name="descricao" rows="3" placeholder="Anotações, lembretes ou detalhes..."></textarea></label>
+  <div class="acoes-janela"><button type="button" class="botao suave" data-fechar="janelaTarefa">Cancelar</button><button type="submit" class="botao principal">Salvar tarefa ♡</button></div>
+ </form>
+</dialog>
+<dialog id="janelaTexto" class="janela">
+ <form id="formTexto"><div class="topo-janela"><h2 id="tituloTexto">Adicionar ♡</h2><button type="button" class="botao-icone fechar" data-fechar="janelaTexto">×</button></div>
+ <label id="rotuloTexto">Nome<input id="campoTexto" maxlength="120"></label>
+ <label id="rotuloExtra" class="escondido">Detalhes<textarea id="campoExtra" rows="3"></textarea></label>
+ <div class="acoes-janela"><button type="button" class="botao suave" data-fechar="janelaTexto">Cancelar</button><button type="submit" class="botao principal">Salvar ♡</button></div></form>
+</dialog>
+<div id="aviso" class="aviso" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="aplicativo.js"></script>
+</body></html>
