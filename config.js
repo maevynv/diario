@@ -1,2 +1,2 @@
-window.MEU_DIARIO_SUPABASE_URL = "SUA_URL_DO_SUPABASE";
-window.MEU_DIARIO_SUPABASE_ANON_KEY = "SUA_CHAVE_PUBLICA";
+window.MEU_DIARIO_SUPABASE_URL = "https://hvxofhgzqsupldrvqrsa.supabase.co";
+window.MEU_DIARIO_SUPABASE_ANON_KEY = "COLE_AQUI_SUA_CHAVE_sb_publishable";
